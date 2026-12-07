@@ -5,8 +5,9 @@ import { minutesDiff } from '../../../../utils/transform';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     return NextResponse.json(
       await prisma.operation.findUnique({
@@ -52,8 +53,9 @@ export async function PUT(req: NextRequest) {
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     const userId = await getUserId(req);
     return NextResponse.json(

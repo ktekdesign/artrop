@@ -8,8 +8,9 @@ import { minutesDiff } from '../../../../utils/transform';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id && params?.id[0] === 'open') {
     const userId = await getUserId(req);
     const where = {
@@ -86,8 +87,9 @@ export async function POST(req: NextRequest) {
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   const { endedKm, ...data } = await req.json();
   const token = await getToken({ req });
   if (!token) return NextResponse.json({ status: 401 });
@@ -116,8 +118,9 @@ export async function PUT(
 
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     return NextResponse.json(
       await prisma.turn.delete({

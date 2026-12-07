@@ -3,8 +3,9 @@ import { prisma } from '../../../../utils/client';
 
 export async function GET(
   req: Request,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     return NextResponse.json(
       await prisma.ship.findUnique({
@@ -25,8 +26,9 @@ export async function POST(req: Request) {
 
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   const data = await req.json();
   const id = params?.id[0];
   return NextResponse.json(
@@ -39,8 +41,9 @@ export async function PUT(
 
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     return NextResponse.json(
       await prisma.ship.delete({

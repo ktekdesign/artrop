@@ -4,8 +4,9 @@ import { getToken } from 'next-auth/jwt';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     return NextResponse.json(
       await prisma.vehiclesTurn.aggregate({
