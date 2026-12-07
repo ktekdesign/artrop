@@ -6,8 +6,9 @@ import { excludePassword } from '../../../../utils/exclude-password';
 
 export async function GET(
   req: Request,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     const user = await prisma.user.findUnique({
       where: { id: params.id[0] }
@@ -31,8 +32,9 @@ export async function POST(req: Request) {
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   const data = await req.json();
   const role = await getUserRole(req);
   if (role !== 'ADMIN') delete data.type;
@@ -49,8 +51,9 @@ export async function PUT(
 
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string[] } }
+  { params: paramsPromise }: { params: Promise<{ id: string[] }> }
 ) {
+  const params = await paramsPromise;
   if (params?.id) {
     return NextResponse.json(
       excludePassword(
